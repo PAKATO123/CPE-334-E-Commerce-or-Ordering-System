@@ -8,8 +8,8 @@ The TechTent project follows the course's three-sprint progressive delivery mode
 
 ```mermaid
 flowchart LR
-    S1["Sprint 1: Baseline MVP (8 Nov)\nAuth + Everyday Tech Catalog + Multi-item Orders + Operator Queue\n(Tag: R1, 80 pts) - ACCEPTED"] --> S2["Sprint 2: Core Expansion (29 Nov)\nCatalog Editing + Cancellation + Payment Lifecycle\n(Deliverable 2, 70 pts) - CURRENT"]
-    S2 --> S3["Sprint 3: Hardening & Release (13 Dec)\nTurnaround Reports + Security Audit + Verification\n(Final Project, 100 pts) - PLANNED"]
+    S1["Sprint 1: Baseline MVP (8 Nov)\nAuth + Everyday Tech Catalog + Multi-item Orders + Operator Queue\n(Tag: R1, 80 pts) - ACCEPTED"] --> S2["Sprint 2: Core Expansion (29 Nov)\nCatalog Editing + Cancellation + Payment Lifecycle\n(Deliverable 2, 70 pts) - COMPLETED"]
+    S2 --> S3["Sprint 3: Hardening & Release (13 Dec)\nTurnaround Reports + Lab 6/7 Maintenance + Security Hardening\n(Final Project, 100 pts) - RELEASE CANDIDATE"]
 ```
 
 ---
@@ -30,7 +30,7 @@ flowchart LR
   - Containerized and continuously deployed to GCP Cloud Run in Lab 5 (`lab5`, `e17f136`).
   - 182 distinct automated unit, integration, and component tests passing.
 
-### 2.2 Sprint 2: Core Domain Expansion & Order Lifecycle (Current Sprint)
+### 2.2 Sprint 2: Core Domain Expansion & Order Lifecycle (Completed)
 - **Checkpoint**: Deliverable 2 — Due 29 November 2026 (70 project points)
 - **Sprint Goal**: Extend the core business workflow into administrative inventory control, customer order cancellation with automated stock restoral, and a decoupled simulated payment state machine.
 - **Included Features**:
@@ -44,7 +44,7 @@ flowchart LR
   - Traceable PR chains and peer review evidence.
   - Self-contained PDF compiled for Deliverable 2 submission.
 
-### 2.3 Sprint 3: Completion, Reporting & Product Hardening (Deferred Scope)
+### 2.3 Sprint 3: Completion, Reporting & Product Hardening (Final Release Candidate)
 - **Checkpoint**: Final Project Delivery — Due 13 December 2026 (100 project points)
 - **Sprint Goal**: Finalize all remaining edge cases, implement executive sales summaries and operational turnaround analytics, harden security and rate limiting, and produce the final verified release.
 - **Included Features**:

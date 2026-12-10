@@ -6,8 +6,8 @@
 
 The TechTent product backlog is organized across three progressive engineering sprints:
 - **Sprint 1 (Accepted Baseline)**: Core vertical slice (authentication, catalog browsing, multi-item order placement with authoritative pricing and atomic reservation, customer receipts, and operator order queue processing).
-- **Sprint 2 (Current Increment)**: Core domain expansion (catalog management and atomic restocking, customer order cancellation with automated stock restoral, and simulated payment state machine).
-- **Sprint 3 (Future Hardening & Reporting)**: Operational analytics summaries, fulfillment turnaround metrics, brute-force rate limiting, and system hardening.
+- **Sprint 2 (Completed Increment)**: Core domain expansion (catalog management and atomic restocking, customer order cancellation with automated stock restoral, and simulated payment state machine), plus Lab 6 (`DR-01`) and Lab 7 (`CR-LAB7-01`) maintenance updates.
+- **Sprint 3 (Final Release Candidate)**: Operational analytics summaries, fulfillment turnaround metrics, brute-force rate limiting, production error sanitization, and readiness verification.
 
 ---
 
@@ -47,41 +47,43 @@ The TechTent product backlog is organized across three progressive engineering s
 
 ---
 
-### Sprint 2: Core Expansion & Lifecycle Management (Current Sprint)
+### Sprint 2: Core Expansion & Lifecycle Management (Completed)
 
 #### F-06: Catalog Curation & Inventory Restocking
 - **Description**: Operator/Admin interface to create new electronics products, update existing device specifications, toggle product availability (`isActive`), and atomically restock warehouse quantities.
 - **Linked Requirements**: FR-11, BR-07, NFR-01, NFR-02
 - **Dependencies**: F-01, F-02
-- **Status**: **CONTRACT ELABORATED (Branch: `F-06/CatalogManagement`)**
+- **Status**: **ACCEPTED & INTEGRATED** (`sprint-2-staging`, verified with Lab 6/7 maintenance updates on `main`)
 - **Contract Reference**: [docs/sprints/sprint-2/feature-specs.md#1-feature-contract-f-06-catalog-curation--inventory-restocking](sprints/sprint-2/feature-specs.md#1-feature-contract-f-06-catalog-curation--inventory-restocking)
 
 #### F-07: Customer Order Cancellation & Stock Restoral
 - **Description**: Allows customers to cancel orders that are still in `PENDING` state prior to operator acceptance, with automated, atomic restoral of reserved stock in PostgreSQL.
 - **Linked Requirements**: FR-12, BR-08, BR-04, NFR-02
 - **Dependencies**: F-03, F-04, F-05
-- **Status**: **CONTRACT ELABORATED (Branch: `F-07/CustomerCancellation`)**
+- **Status**: **ACCEPTED & INTEGRATED** (`sprint-2-staging`, verified with Lab 6/7 maintenance updates on `main`)
 - **Contract Reference**: [docs/sprints/sprint-2/feature-specs.md#2-feature-contract-f-07-customer-order-cancellation--stock-restoral](sprints/sprint-2/feature-specs.md#2-feature-contract-f-07-customer-order-cancellation--stock-restoral)
 
 #### F-08: Simulated Payment Status State Machine
 - **Description**: Introduces simulated payment workflows (`UNPAID`, `PAID`, `REFUNDED`, `VOID`) alongside physical fulfillment states (`ACCEPTED`, `PACKED`, `SHIPPED`).
 - **Linked Requirements**: FR-13, BR-09, BR-10, NFR-01, NFR-02
 - **Dependencies**: F-03, F-05
-- **Status**: **CONTRACT ELABORATED (Branch: `F-08/PaymentStateMachine`)**
+- **Status**: **ACCEPTED & INTEGRATED** (`sprint-2-staging`, verified with Lab 6/7 maintenance updates on `main`)
 - **Contract Reference**: [docs/sprints/sprint-2/feature-specs.md#3-feature-contract-f-08-simulated-payment-status-state-machine](sprints/sprint-2/feature-specs.md#3-feature-contract-f-08-simulated-payment-status-state-machine)
 
 ---
 
-### Sprint 3: Reporting & Hardening (Deferred Scope)
+### Sprint 3: Reporting & Hardening (Final Release Candidate)
 
 #### F-09: Operational Metrics & Sales Summaries
-- **Description**: Executive dashboard summarizing daily order volumes, gross revenue, component turnover rates, and operator fulfillment turnaround durations.
-- **Linked Requirements**: FR-14, BR-11, NFR-03
+- **Description**: Executive dashboard (`/operator/reports`) summarizing total revenue (from `Order.totalAmount`), order volumes, average order value, fulfillment/payment status breakdowns, and operator fulfillment turnaround durations.
+- **Linked Requirements**: FR-14, BR-05, NFR-01, NFR-03, NFR-05
 - **Dependencies**: F-05, F-08
-- **Status**: **PLANNED FOR SPRINT 3**
+- **Status**: **IMPLEMENTED & VERIFIED** (`sprint-3-staging`)
+- **Contract Reference**: [docs/sprints/sprint-3/feature-specs.md#1-feature-contract-f-09-sales-reporting-engine--operational-metrics](sprints/sprint-3/feature-specs.md#1-feature-contract-f-09-sales-reporting-engine--operational-metrics)
 
 #### F-10: System Hardening, Error Resilience & Production Readiness
-- **Description**: End-to-end regression validation, rate limiting, standardized error formatting envelopes, deployment verification on Cloud Run, and documentation freeze.
-- **Linked Requirements**: NFR-02, NFR-03, NFR-04, NFR-05, BR-12
+- **Description**: Authentication brute-force rate limiting (`POST /api/auth/login`), standardized production error envelope sanitization, deep readiness probe (`/api/ready`), and full regression verification across Sprints 1–3 and Labs 6–7.
+- **Linked Requirements**: FR-15, NFR-01, NFR-03, NFR-05
 - **Dependencies**: All preceding features
-- **Status**: **PLANNED FOR SPRINT 3**
+- **Status**: **IMPLEMENTED & VERIFIED** (`sprint-3-staging`)
+- **Contract Reference**: [docs/sprints/sprint-3/feature-specs.md#2-feature-contract-f-10-production-security-hardening--sanitization](sprints/sprint-3/feature-specs.md#2-feature-contract-f-10-production-security-hardening--sanitization)

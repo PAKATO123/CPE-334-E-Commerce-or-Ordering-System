@@ -177,7 +177,7 @@ test("F-09 operator views a persisted sale and customer is denied reports API ac
     expect(response.status()).toBe(200);
     const { data } = await response.json();
     expect(data.totalOrders).toBe(baseline.totalOrders + 1);
-    expect(Number(data.totalRevenue)).toBeCloseTo(Number(baseline.totalRevenue) + product.price, 2);
+    expect(Number(data.totalRevenue)).toBeCloseTo(Number(baseline.totalRevenue) + product.price + 15, 2);
     await expect(staff.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(staff.getByText(/Average Order Value/)).toBeVisible();
     await recordScreenshot(staff, "operator-reports");

@@ -5,7 +5,7 @@
 ## 1. Feature Contract: F-09 Sales Reporting Engine & Operational Metrics
 
 ### 1.1 Overview & Requirements Linkage
-- **Linked Requirements**: `FR-14`, `BR-05`, `NFR-01`, `NFR-03`, `NFR-05
+- **Linked Requirements**: `FR-14`, `BR-05`, `NFR-01`, `NFR-03`, `NFR-05`
 - **Allocated Sprint**: Sprint 3
 - **Feature Owners**: PAKATO (Backend & Aggregation Service), Joey-pku (Frontend & Dashboard UI)
 - **Description**: Delivers store intelligence for Operators and Administrators. Aggregates gross sales revenue, total order volume, average order value (AOV), fulfillment and payment status breakdowns, and operational fulfillment turnaround times (duration from order creation to final `SHIPPED` status).
@@ -45,20 +45,20 @@ sequenceDiagram
     end
 
 
-### 1.3 Architectural & Layer Impac
+### 1.3 Architectural & Layer Impact
 - **Presentation Tier**:
   - Add `OperatorReportsPage.tsx` mounted at `/operator/reports`.
-  - Add navigation tab "📊 Reports" in the App Navbar, visible exclusively to users with role `OPERATOR` or `ADMIN`.
+  - Add navigation tab "Reports" in the App Navbar, visible exclusively to users with role `OPERATOR` or `ADMIN`.
   - Date Range Filter Controls: Quick buttons ("Today", "Last 7 Days", "Last 30 Days", "All Time") and custom ISO date pickers.
-  - KPI Cards: Gross Sales Revenue ($), Completed Orders, Average Order Value (AOV), and Average Turnaround Time.
+  - KPI Cards: Total Sales Revenue ($), Completed Orders, Average Order Value (AOV), and Average Turnaround Time.
   - Status Breakdown Section: Order counts and percentage distribution across `PENDING`, `ACCEPTED`, `PACKED`, `SHIPPED`, `CANCELLED`, `REJECTED`.
   - Payment Health Breakdown: `UNPAID`, `PAID`, `REFUNDED`, `VOID` order distribution.
   - Turnaround Duration Table: Average turnaround duration to `SHIPPED`.
 - **Application / API Tier**:
   - Create `server/src/services/reports.ts` implementing:
-    - `getSalesSummary(filters?: { startDate?: string; endDate?: string })`: Executes efficient PostgreSQL aggregations. Gross revenue sums `totalAmount` for non-cancelled and non-rejected orders (completed or active).
+    - `getSalesSummary(filters?: { startDate?: string; endDate?: string })`: Executes PostgreSQL aggregations. `totalRevenue` sums `Order.totalAmount` for non-cancelled and non-rejected orders (reflecting Lab 7 `CR-LAB7-01` post-discount + shipping totals for new orders and preserved `totalAmount` for legacy orders).
     - `getTurnaroundMetrics()`: Analyzes orders in `SHIPPED` status, calculating the time difference `(updatedAt - createdAt)` in hours and minutes.
-  - Create `server/src/routes/reports.ts` mounted at `/api/reports`:
+  - Mount reporting routes in `server/src/app.ts` under `/api/reports`:
     - `GET /api/reports/sales-summary`: Protected by `requireRole(['OPERATOR', 'ADMIN'])`.
     - `GET /api/reports/turnaround`: Protected by `requireRole(['OPERATOR', 'ADMIN'])`.
 - **Persistence Tier**:

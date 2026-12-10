@@ -11,12 +11,17 @@ rollback checks.
 
 - **Theme 4**: E-Commerce or Ordering System (TechTent Everyday Consumer Electronics)
 - **Stakeholder Goal**: A retailer of everyday technology (Smartphones, Tablets, Smart TVs, Keyboards, Chargers) accepts customer orders and manages operator fulfillment.
-- **Sprint 1 Outcome**:
+- **Sprint 1 Outcome (`F-01`–`F-05`)**:
   - Seeded tech catalog with authoritative pricing and inventory stock availability.
   - Customer authentication, catalog browsing, multi-item order placement with atomic stock reservation, and order history/detail tracking.
   - Operator authentication and operational queue management (viewing incoming orders, accepting or rejecting orders with automated inventory restoration).
-  - Authoritative server-side price calculation, price preservation on historical orders, and validation against invalid quantities or unavailable stock.
-  - Enforced role-based access control (`CUSTOMER` vs `OPERATOR` / `ADMIN`).
+  - Enforced role-based access control (`CUSTOMER` vs `OPERATOR` / `ADMIN`), plus Lab 6 (`DR-01`) unauthorized route alert banner.
+- **Sprint 2 & Lab 7 Outcome (`F-06`–`F-08`, `CR-LAB7-01`)**:
+  - Catalog curation and atomic restocking (`F-06`), customer cancellation of `PENDING` orders with atomic stock restoral (`F-07`), and decoupled simulated payment lifecycle (`UNPAID`, `PAID`, `REFUNDED`, `VOID`) with `ACCEPTED` ➔ `PACKED` ➔ `SHIPPED` fulfillment progression (`F-08`).
+  - Lab 7 tiered volume discounts (5% at >= $500, 10% at >= $1,000) and shipping fee rules ($15 under $200 net, free at >= $200 net) with historical order preservation (`usesLab7Pricing`).
+- **Sprint 3 Outcome (`F-09`–`F-10`)**:
+  - Operator/Admin sales summary & fulfillment turnaround dashboard at `/operator/reports` (`GET /api/reports/sales-summary`, `GET /api/reports/turnaround`).
+  - Production hardening: login brute-force rate limiting (`POST /api/auth/login`), production error envelope sanitization, and deep DB readiness probe (`GET /api/ready`).
 
 ---
 
@@ -149,7 +154,7 @@ Apply the migrations and seed the synthetic demo accounts with `SEED_DEMO_DATA=t
 Set `DEMO_USER_PASSWORD` to a disposable fixture password for both seeding and the browser run.
 Build both packages, then run `npm run test:e2e` from the repository root.
 Playwright starts the built app on loopback port 55436 and verifies the test database identity.
-The three browser journeys create synthetic products and orders in that database. Remove the
+The four browser journeys create synthetic products and orders in that database (checkout & acceptance, `F-06` catalog management, `F-07`/`F-08` cancellation & refund, and `F-09` reporting & RBAC). Remove the
 disposable container after verification.
 
 The [Sprint 2 verification report](docs/evidence/sprint-2-verification.md) records actual results
