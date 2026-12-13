@@ -100,30 +100,7 @@ npm run dev
 
 ---
 
-## 4. Local Development/Test Accounts
-
-The table below describes the direct local/test seed's fallback credentials only when
-no custom passwords are supplied; it is NOT a list of production credentials. Demo
-customers/operators are created only with `SEED_DEMO_DATA=true`. Local Compose supplies
-its own configurable password values, so use its configured environment rather than
-assuming this table applies. The administrator is created by default and must change
-its password at first login; rerunning seed preserves existing passwords and flags.
-
-In production, ADMIN_PASSWORD and the optional DEMO_USER_PASSWORD come from generated
-Secret Manager values. Never use local fallbacks against the public service or put live
-passwords in this README. Retrieve/share credentials privately; production demo account
-availability has not been verified in the deployment record.
-
-| Role | Email | Password | Permissions / Scope |
-|---|---|---|---|
-| **Customer** | `customer1@example.com` | `Password123!` | Browse catalog, place orders, view own order history |
-| **Customer 2** | `customer2@example.com` | `Password123!` | Secondary customer account for multi-user isolation tests |
-| **Operator** | `operator1@example.com` | `Password123!` | View incoming order queue, accept/reject orders |
-| **Administrator**| `admin@example.com` | `Password123!` | Administrative oversight and user management |
-
----
-
-## 5. Seed Catalog Products (Everyday Tech)
+## 4. Seed Catalog Products (Everyday Tech)
 
 | SKU | Product Name | Category | Unit Price (USD) | Initial Stock |
 |---|---|---|---|---|
@@ -140,7 +117,7 @@ demonstration behavior is recorded as an outstanding issue in the integration re
 
 ---
 
-## 6. Automated Tests
+## 5. Automated Tests
 
 Run these database-free checks from the repository root:
 
@@ -171,7 +148,7 @@ disposable container after verification.
 The [Sprint 2 verification report](docs/evidence/sprint-2-verification.md) records actual results
 and remaining release blockers.
 
-## 7. Operator Fulfillment (Feature 5)
+## 6. Operator Fulfillment (Feature 5)
 
 Sign in as an operator or administrator and open `/operator/orders`:
 
