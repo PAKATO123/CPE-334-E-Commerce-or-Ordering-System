@@ -136,7 +136,7 @@ This Sprint 1 baseline lacked commercial viability for an electronics retail pla
 
 ### **A.3 Traceability & Impact Analysis (`EVID-A-03`)**
 
-| Requirement ID | Feature Area | Affected Specs | Acceptance Criteria | Planned STS Test | Target Code Modules | Preserved Behavior & Regression Protection |
+| Requirement ID | Feature Area | Affected Specs | Acceptance Criteria | STS Test | Target Code Modules | Preserved Behavior & Regression Protection |
 |---|---|---|---|---|---|---|
 | **BR-01** (Pricing Engine) | F-03 Order Assembly | `docs/srs.md` §4<br>`docs/system-sds.md` §3 | AC-PRC-01..06 | LAB7-STS-01, 02 | `server/src/utils/pricingEngine.ts`<br>`server/src/app.ts` | Authoritative server-side price computation. Client tampering rejected. Protected by `pricing-engine.test.ts`. |
 | **FR-03** (Cart Preview) | F-03 Cart Assembly | `docs/srs.md` §3.2 | AC-PRC-01..04 | LAB7-STS-01 | `client/src/components/cart/CartDrawer.tsx` | Real-time live cart preview, quantity steppers, out-of-stock guards. Protected by `cart.test.tsx`. |

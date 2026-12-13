@@ -24,6 +24,7 @@ Consumer electronics retailers frequently face challenges managing fulfillment o
 ### 1.3 Scope of the Product
 - **In-Scope (Sprint 1 Baseline + Sprint 2 Core Expansion)**:
   - User identity and role-based authentication (`CUSTOMER`, `OPERATOR`, `ADMIN`).
+  - ADMIN account creation, password reset and reversible access suspension (F-11).
   - Active product catalog with categorical grouping (Smartphones, Tablets, TVs, Keyboards, Chargers), descriptions, authoritative prices (USD), and real-time inventory levels.
   - Multi-item shopping cart and order placement with atomic transactional stock reservation.
   - Itemized customer order history and receipt retrieval.
@@ -89,6 +90,8 @@ Consumer electronics retailers frequently face challenges managing fulfillment o
 
 ### 3.9 Production Security Hardening & Rate Limiting (Sprint 3)
 - **FR-15 (API Rate Limiting & Sensitive Data Sanitization)**: The system shall protect public authentication endpoints (`/api/auth/login`) against brute-force credential stuffing via rate limiting (`express-rate-limit`), expose a deep database readiness probe (`GET /api/ready`), and enforce strict error envelope sanitization in production to eliminate internal stack trace leakage in API responses.
+
+- **FR-16 (Account administration)** — Only active ADMIN users who completed mandatory password rotation may browse accounts, create any supported role, set temporary passwords, disable other accounts and restore access. Email addresses must be unique after trimming and lowercasing. Creation and reset require a different password at first use. Disabling or resetting invalidates prior access on the next protected request. Orders and identities survive suspension. See [F-11 acceptance criteria](admin-control.md).
 
 ---
 

@@ -83,7 +83,7 @@ While functional for initial launch, consumer electronics retail operations requ
 
 ## 5. Traceability & Impact Analysis
 
-| Requirement ID | Feature | Affected Docs | Acceptance Criteria | Planned STS Test | Target Code Files |
+| Requirement ID | Feature | Affected Docs | Acceptance Criteria | STS Test | Target Code Files |
 |---|---|---|---|---|---|
 | BR-01, FR-03, FR-04 | F-03 checkout | SRS sections 3.2 and 4, Sprint 1 Feature SDS and STS, System SDS | AC-PRC-01..06, AC-ORD-01/02, AC-BR-01 | LAB7-STS-01, 02, 04 | `server/src/utils/pricingEngine.ts`, `server/src/app.ts`, `client/src/components/cart/CartDrawer.tsx` |
 | BR-02, FR-06, FR-07, FR-08 | F-04 history/receipt and F-05 queue | Sprint 1 Feature SDS and STS, SRS, System SDS | AC-PRC-07, AC-BR-02, AC-ORD-04/05, AC-OP-01 | LAB7-STS-03 | `server/src/app.ts`, `server/src/services/operatorOrders.ts`, `client/src/pages/OrderDetailPage.tsx`, `client/src/pages/OrderHistoryPage.tsx`, `client/src/pages/OperatorOrdersPage.tsx` |

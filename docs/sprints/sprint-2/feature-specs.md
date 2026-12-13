@@ -44,7 +44,7 @@ sequenceDiagram
   - Product list table with search/category filter, live stock counts, active toggle, "Edit", and "Restock" action buttons.
   - "Add Product" modal with validated inputs (SKU, Name, Category dropdown, Price, Initial Stock, Description).
   - Quick-restock numeric modal triggering atomic restock calls.
-- **Application / API Tier**: Extend `server/src/routes/products.ts` with:
+- **Application / API Tier**: Extend `server/src/app.ts` with:
   - `POST /api/products`: Create new device (Protected: `requireRole(['OPERATOR', 'ADMIN'])`).
   - `PATCH /api/products/:id`: Update device metadata/price/status (Protected: `requireRole(['OPERATOR', 'ADMIN'])`).
   - `POST /api/products/:id/restock`: Atomic inventory increment (Protected: `requireRole(['OPERATOR', 'ADMIN'])`).
@@ -214,7 +214,7 @@ sequenceDiagram
   - Include confirmation modal explaining that cancellation releases reserved items.
   - Display "CANCELLED" status badge with red badge styling and display `cancelledAt` timestamp and cancellation reason.
 - **Application / API Tier**:
-  - Add `POST /api/orders/:id/cancel` in `server/src/routes/orders.ts`.
+  - Add `POST /api/orders/:id/cancel` in `server/src/app.ts`.
   - Implement `cancelCustomerOrder` service in `server/src/services/cancellation.ts` using `prisma.$transaction`.
   - Enforce ownership check (`order.customerId === req.session.userId`).
   - Enforce status constraint: only `PENDING` orders can be cancelled.
@@ -336,7 +336,7 @@ stateDiagram-v2
   - Payment status badges: Yellow for `Unpaid`, Green for `Paid`, Blue for `Refunded`, Gray for `Void`.
   - Operator Queue: Render fulfillment progress buttons: "Mark Packed" and "Mark Shipped" for `ACCEPTED` orders.
 - **Application / API Tier**:
-  - Add `POST /api/orders/:id/pay` in `server/src/routes/orders.ts`.
+  - Add `POST /api/orders/:id/pay` in `server/src/app.ts`.
   - Extend `PATCH /api/operator/orders/:id/status` to accept new fulfillment transitions: `ACCEPTED` ➔ `PACKED`, `PACKED` ➔ `SHIPPED`.
   - Validate payment transitions: cannot pay a `CANCELLED`, `REJECTED`, or already `PAID` order.
 - **Persistence Tier**:
@@ -427,30 +427,30 @@ stateDiagram-v2
 
 ---
 
-## 4. Sprint 2 Feature Completion Tracking Table (Template)
+## 4. Sprint 2 Feature Completion Tracking Table
 
 | Feature | AC ID | Description | Implementation File | Verification Test File | Test Result | Release Version |
 |---|---|---|---|---|---|---|
-| **F-06** | AC-CAT-MGMT-01 | Create product as Admin | `server/src/routes/products.ts` | `server/tests/catalog-management.test.ts` | Planned | `Sprint-2-RC` |
-| **F-06** | AC-CAT-MGMT-02 | Reject duplicate SKU | `server/src/services/products.ts` | `server/tests/catalog-management.test.ts` | Planned | `Sprint-2-RC` |
-| **F-06** | AC-CAT-MGMT-03 | Validate positive price/stock | `server/src/routes/products.ts` | `server/tests/catalog-management.test.ts` | Planned | `Sprint-2-RC` |
-| **F-06** | AC-CAT-MGMT-04 | Update product metadata/isActive | `server/src/routes/products.ts` | `server/tests/catalog-management.test.ts` | Planned | `Sprint-2-RC` |
-| **F-06** | AC-CAT-MGMT-05 | Atomic inventory restock | `server/src/services/products.ts` | `server/tests/catalog-management.test.ts` | Planned | `Sprint-2-RC` |
-| **F-06** | AC-CAT-MGMT-06 | Role authorization on catalog | `server/src/routes/products.ts` | `server/tests/catalog-management.test.ts` | Planned | `Sprint-2-RC` |
-| **F-07** | AC-ORD-CAN-01 | Cancel PENDING order | `server/src/routes/orders.ts` | `server/tests/order-cancellation.test.ts` | Planned | `Sprint-2-RC` |
-| **F-07** | AC-ORD-CAN-02 | Atomic stock restoration | `server/src/services/cancellation.ts` | `server/tests/order-cancellation.test.ts` | Planned | `Sprint-2-RC` |
-| **F-07** | AC-ORD-CAN-03 | Reject cancel on ACCEPTED | `server/src/services/cancellation.ts` | `server/tests/order-cancellation.test.ts` | Planned | `Sprint-2-RC` |
-| **F-07** | AC-ORD-CAN-04 | Cross-customer cancel isolation | `server/src/routes/orders.ts` | `server/tests/order-cancellation.test.ts` | Planned | `Sprint-2-RC` |
-| **F-07** | AC-ORD-CAN-05 | Auto-refund on cancellation | `server/src/services/cancellation.ts` | `server/tests/order-cancellation.test.ts` | Planned | `Sprint-2-RC` |
-| **F-07** | AC-ORD-CAN-06 | Idempotent cancel rejection | `server/src/services/cancellation.ts` | `server/tests/order-cancellation.test.ts` | Planned | `Sprint-2-RC` |
-| **F-08** | AC-PAY-01 | Default UNPAID status | `server/src/services/orders.ts` | `server/tests/payment-lifecycle.test.ts` | Planned | `Sprint-2-RC` |
-| **F-08** | AC-PAY-02 | Simulate payment endpoint | `server/src/routes/orders.ts` | `server/tests/payment-lifecycle.test.ts` | Planned | `Sprint-2-RC` |
-| **F-08** | AC-PAY-03 | Reject double payment | `server/src/services/orders.ts` | `server/tests/payment-lifecycle.test.ts` | Planned | `Sprint-2-RC` |
-| **F-08** | AC-PAY-04 | Reject pay on cancelled | `server/src/services/orders.ts` | `server/tests/payment-lifecycle.test.ts` | Planned | `Sprint-2-RC` |
-| **F-08** | AC-PAY-05 | Fulfillment: PACKED/SHIPPED | `server/src/services/operatorOrders.ts`| `server/tests/payment-lifecycle.test.ts` | Planned | `Sprint-2-RC` |
-| **F-08** | AC-PAY-06 | Reject invalid transition skips | `server/src/services/operatorOrders.ts`| `server/tests/payment-lifecycle.test.ts` | Planned | `Sprint-2-RC` |
-| **F-08** | AC-PAY-07 | Operator reject triggers refund | `server/src/services/operatorOrders.ts`| `server/tests/payment-lifecycle.test.ts` | Planned | `Sprint-2-RC` |
+| **F-06** | AC-CAT-MGMT-01 | Create product as Admin | `server/src/app.ts` | `server/tests/catalog-management.test.ts` | Complete | `6f7c3a7` |
+| **F-06** | AC-CAT-MGMT-02 | Reject duplicate SKU | `server/src/services/products.ts` | `server/tests/catalog-management.test.ts` | Complete | `6f7c3a7` |
+| **F-06** | AC-CAT-MGMT-03 | Validate positive price/stock | `server/src/app.ts` | `server/tests/catalog-management.test.ts` | Complete | `6f7c3a7` |
+| **F-06** | AC-CAT-MGMT-04 | Update product metadata/isActive | `server/src/app.ts` | `server/tests/catalog-management.test.ts` | Complete | `6f7c3a7` |
+| **F-06** | AC-CAT-MGMT-05 | Atomic inventory restock | `server/src/services/products.ts` | `server/tests/catalog-management.test.ts` | Complete | `6f7c3a7` |
+| **F-06** | AC-CAT-MGMT-06 | Role authorization on catalog | `server/src/app.ts` | `server/tests/catalog-management.test.ts` | Complete | `6f7c3a7` |
+| **F-07** | AC-ORD-CAN-01 | Cancel PENDING order | `server/src/app.ts` | `server/tests/order-cancellation.test.ts` | Complete | `6f7c3a7` |
+| **F-07** | AC-ORD-CAN-02 | Atomic stock restoration | `server/src/services/cancellation.ts` | `server/tests/order-cancellation.test.ts` | Complete | `6f7c3a7` |
+| **F-07** | AC-ORD-CAN-03 | Reject cancel on ACCEPTED | `server/src/services/cancellation.ts` | `server/tests/order-cancellation.test.ts` | Complete | `6f7c3a7` |
+| **F-07** | AC-ORD-CAN-04 | Cross-customer cancel isolation | `server/src/app.ts` | `server/tests/order-cancellation.test.ts` | Complete | `6f7c3a7` |
+| **F-07** | AC-ORD-CAN-05 | Auto-refund on cancellation | `server/src/services/cancellation.ts` | `server/tests/order-cancellation.test.ts` | Complete | `6f7c3a7` |
+| **F-07** | AC-ORD-CAN-06 | Idempotent cancel rejection | `server/src/services/cancellation.ts` | `server/tests/order-cancellation.test.ts` | Complete | `6f7c3a7` |
+| **F-08** | AC-PAY-01 | Default UNPAID status | `server/prisma/schema.prisma` | `server/tests/payment-lifecycle.test.ts` | Complete | `6f7c3a7` |
+| **F-08** | AC-PAY-02 | Simulate payment endpoint | `server/src/app.ts` | `server/tests/payment-lifecycle.test.ts` | Complete | `6f7c3a7` |
+| **F-08** | AC-PAY-03 | Reject double payment | `server/src/services/payment.ts` | `server/tests/payment-lifecycle.test.ts` | Complete | `6f7c3a7` |
+| **F-08** | AC-PAY-04 | Reject pay on cancelled | `server/src/services/payment.ts` | `server/tests/payment-lifecycle.test.ts` | Complete | `6f7c3a7` |
+| **F-08** | AC-PAY-05 | Fulfillment: PACKED/SHIPPED | `server/src/services/operatorOrders.ts`| `server/tests/payment-lifecycle.test.ts` | Complete | `6f7c3a7` |
+| **F-08** | AC-PAY-06 | Reject invalid transition skips | `server/src/services/operatorOrders.ts`| `server/tests/payment-lifecycle.test.ts` | Complete | `6f7c3a7` |
+| **F-08** | AC-PAY-07 | Operator reject triggers refund | `server/src/services/operatorOrders.ts`| `server/tests/payment-lifecycle.test.ts` | Complete | `6f7c3a7` |
 
-## CR-LAB7-01 compatibility addendum (Phase 2 review draft)
+## CR-LAB7-01 compatibility addendum
 
-F-07 (FR-12, AC-ORD-CAN-02/05/06) and F-08 (FR-13, AC-PAY-02/03/04/07) use the original persisted order amount for payment responses and cancellation/refund behavior. Legacy orders retain their stored total with zero retrospective discount or shipping. New orders retain the breakdown persisted at checkout. Do not recalculate on payment or cancellation. Ownership, state guards, refund transitions, and exactly-once inventory restoration stay in force. See [planned Lab 7 STS cases](../sprint-1/sts.md#cr-lab7-01-maintenance-test-plan-phase-2-review-draft).
+F-07 (FR-12, AC-ORD-CAN-02/05/06) and F-08 (FR-13, AC-PAY-02/03/04/07) use the original persisted order amount for payment responses and cancellation/refund behavior. Legacy orders retain their stored total with zero retrospective discount or shipping. New orders retain the breakdown persisted at checkout. Do not recalculate on payment or cancellation. Ownership, state guards, refund transitions, and exactly-once inventory restoration stay in force. See [Lab 7 STS cases](../sprint-1/sts.md#cr-lab7-01-maintenance-test-plan).

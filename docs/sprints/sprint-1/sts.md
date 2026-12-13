@@ -106,11 +106,11 @@ demo accounts and delete orders. The test container was removed after execution.
 - Mocked retry tests cover the bounded P2034 retry path; an actual PostgreSQL deadlock was not deliberately induced.
 - Passing fulfillment concurrency tests do not verify or repair the inherited concurrent customer-checkout stock and order-reference races.
 
-## CR-LAB7-01 maintenance test plan (Phase 2 review draft)
+## CR-LAB7-01 maintenance test plan
 
-These are new planned STS case labels. Existing requirement IDs and baseline evidence retain their meaning. No cases below have been executed for this remediation.
+**Complete.** The [Lab 7 verification record](../../lab7-maintenance-change-request.md) covers the pricing remediation. Existing requirement IDs and baseline evidence retain their meaning.
 
-| Planned case | Existing requirements and AC | Setup and action | Expected results and intended coverage |
+| Completed case | Existing requirements and AC | Setup and action | Expected results and intended coverage |
 |---|---|---|---|
 | LAB7-STS-01 | BR-01, AC-PRC-01 through 05 | Run pricing with $199.99, $200.00, $205.00, $499.99, $500.00, $999.99 and $1,000.00. Also pass a negative or non-finite subtotal. | Totals are $214.99, $200.00, $205.00, $499.99, $475.00, $949.99 and $900.00 respectively. Discounted cases ship free. Invalid subtotals are rejected. Extend `server/tests/unit/pricing-engine.test.ts`. |
 | LAB7-STS-02 | FR-03/04, BR-01, AC-ORD-01, AC-BR-01, AC-PRC-06 | Customer checks out using server-listed prices for $1,057.00 of merchandise while supplying conflicting pricing values. | Checkout persists subtotal $1,057.00, discount $105.70, shipping $0.00, total $951.30, and correct line snapshots. Client input cannot alter persisted totals. Exercise `server/tests/orders.test.ts` and cart/confirmation component coverage. |

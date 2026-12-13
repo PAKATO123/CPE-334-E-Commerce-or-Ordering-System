@@ -22,9 +22,9 @@
 
 ## 2. Sprint 1 Acceptance Criteria to Test Results Mapping
 
-The table below maps every Sprint 1 Acceptance Criterion (AC) across features F-01 through F-05 and system NFRs to its planned Software Test Specification (STS) ID, verification level, actual test suite/test name, and execution result.
+The table below maps every Sprint 1 Acceptance Criterion (AC) across features F-01 through F-05 and system NFRs to its Software Test Specification (STS) ID, verification level, actual test suite/test name, and execution result.
 
-| Req ID | AC ID | Planned STS ID | Verification Level | Executable Test File & Test Title / Verification Check | Result |
+| Req ID | AC ID | STS ID | Verification Level | Executable Test File & Test Title / Verification Check | Result |
 | :--- | :--- | :--- | :--- | :--- | :---: |
 | **FR-01** | **AC-CAT-01** | `TEST-CAT-01` | Automated Integration | `server/tests/products.test.ts`:<br>• `GET /api/products returns active products list with USD prices and current stock` | **PASS** |
 | **FR-01** | **AC-CAT-01** | `TEST-CAT-01` | Automated Frontend | `client/tests/catalog.test.tsx`:<br>• `renders product card with authoritative USD price ($899.00) and in-stock badge` | **PASS** |

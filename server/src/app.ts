@@ -7,6 +7,7 @@ import connectPgSimple from "connect-pg-simple";
 import multer from "multer";
 import cookieParser from "cookie-parser";
 import bcrypt from "bcryptjs";
+import { usersRouter } from "./users.js";
 import { sessionConfig } from "./utils/sessionConfig.js";
 import { getPrisma } from "./prisma.js";
 import { generateOrderNumber } from "./utils/orderNumber.js";
@@ -94,7 +95,13 @@ app.use(
   })
 );
 
-app.use(enforcePasswordChangeCheck);
+app.use((req, res, next) => {
+  if (req.session.user?.mustChangePassword && req.path.toLowerCase().startsWith("/api/")) {
+    return requireAuth(req, res, () => enforcePasswordChangeCheck(req, res, next));
+  }
+  next();
+});
+app.use("/api/users", requireAuth, requireRole("ADMIN"), usersRouter);
 
 // ---------------------------------------------------------------------------
 // Health & Readiness APIs — GET /api/health, GET /api/ready
@@ -173,6 +180,7 @@ app.post("/api/auth/login", loginRateLimiter, async (req: Request, res: Response
     };
 
     req.session.user = sessionUser;
+    req.session.accountVersion = user.sessionVersion;
 
     return req.session.save((err) => {
       if (err) {
@@ -236,21 +244,22 @@ app.post("/api/auth/change-password", requireAuth, async (req: Request, res: Res
       });
     }
 
-    if (!isPasswordComplex(newPassword)) {
+    if (!isPasswordComplex(newPassword) || (user.mustChangePassword && bcrypt.compareSync(newPassword, user.passwordHash))) {
       return res.status(400).json({
         error: {
           code: "WEAK_PASSWORD",
-          message: "New password must be at least 8 characters long and contain uppercase, lowercase, and numeric characters.",
+          message: "Choose a different password with 8+ characters, uppercase, lowercase and a number (maximum 72 bytes).",
         },
       });
     }
 
     const newHash = bcrypt.hashSync(newPassword, 10);
     const updatedUser = await prisma.user.update({
-      where: { id: user.id },
-      data: { passwordHash: newHash, mustChangePassword: false },
+      where: { id: user.id, sessionVersion: req.session.accountVersion ?? 0, isActive: true },
+      data: { passwordHash: newHash, mustChangePassword: false, sessionVersion: { increment: 1 } },
     });
 
+    req.session.accountVersion = updatedUser.sessionVersion;
     req.session.user = {
       id: updatedUser.id,
       email: updatedUser.email,
@@ -280,7 +289,10 @@ app.post("/api/auth/change-password", requireAuth, async (req: Request, res: Res
 // Product Catalog & Inventory Endpoints (F-02)
 // ---------------------------------------------------------------------------
 
-app.get("/api/products", async (req: Request, res: Response) => {
+app.get("/api/products", (req, res, next) => {
+  if (req.query.includeInactive === "true" && req.session.user) return requireAuth(req, res, next);
+  next();
+}, async (req: Request, res: Response) => {
   try {
     const prisma = getPrisma();
     const { category, search, includeInactive } = req.query;
