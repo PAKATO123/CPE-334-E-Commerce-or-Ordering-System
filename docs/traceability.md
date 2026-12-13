@@ -4,7 +4,15 @@
 
 ## 1. Traceability Overview & Policy
 
-This matrix establishes bidirectional traceability connecting every system requirement (Functional Requirements `FR-01` to `FR-14`, Business Rules `BR-01` to `BR-10`, and Non-Functional Requirements `NFR-01` to `NFR-05`) to its allocated feature, target sprint, Acceptance Criteria (AC), planned Software Test Specification (STS), implementation file, test suite, and verified status.
+This matrix links FR-01 through FR-16, BR-01 through BR-10 and NFR-01 through NFR-05 to features, acceptance criteria, implementation and tests.
+
+### [F-11 Account administration](admin-control.md) · Post-Sprint 3
+
+| Requirement | Criteria | Implementation | Test specification |
+|---|---|---|---|
+| FR-16, NFR-01 | AC1–2 | `server/src/users.ts`, `middleware/auth.ts` | STS-11-1/2 in `server/tests/users.test.ts` |
+| FR-16, NFR-01 | AC3–5 | `server/src/app.ts`, `users.ts`, Prisma User | STS-11-3 in `server/tests/users.test.ts` |
+| FR-16, NFR-04/05 | AC6 | AppShell, AppRoutes, AccountsPage, api.ts | STS-11-4 in `e2e/admin-control.spec.ts` |
 
 - **Sprint 1 Baseline (`R1` / `lab5`)**: 100% implemented, integrated, and verified (**PASS**).
 - **Sprint 2 Core Expansion (`F-06`, `F-07`, `F-08`)**: 100% implemented, integrated, and verified (**PASS**) with zero regressions against Sprint 1 baseline.
@@ -15,7 +23,7 @@ This matrix establishes bidirectional traceability connecting every system requi
 
 ## 2. Requirements Traceability Matrix
 
-| Req ID | Requirement Description | Allocated Feature | Target Sprint | Acceptance Criteria (AC) | Planned Test (STS) | Implementation Target File | Executable Test File / Suite | Result | Verified Version |
+| Req ID | Requirement Description | Allocated Feature | Target Sprint | Acceptance Criteria (AC) | Test (STS) | Implementation Target File | Executable Test File / Suite | Result | Verified Version |
 |---|---|---|---|---|---|---|---|:---:|---|
 | **FR-01** | Active catalog listing with everyday tech & stock | F-02 Catalog Browsing | Sprint 1 | AC-CAT-01, AC-CAT-02 | TEST-CAT-01, TEST-CAT-02 | `server/src/routes/products.ts`, `client/src/pages/CatalogPage.tsx` | `server/tests/products.test.ts`, `client/tests/catalog.test.tsx` | **PASS** | `R1` (`9ff3341`) |
 | **FR-02** | Real-time stock display & out-of-stock badge | F-02 Catalog Browsing | Sprint 1 | AC-CAT-03 | TEST-CAT-03 | `client/src/components/ProductCard.tsx` | `client/tests/catalog.test.tsx` | **PASS** | `R1` (`9ff3341`) |
@@ -50,9 +58,9 @@ This matrix establishes bidirectional traceability connecting every system requi
 
 ## CR-LAB7-01 remediation traceability
 
-Prior Sprint 1 and Sprint 2 results in the matrix refer to their recorded baselines. The following checks are planned for Lab 7. See the [maintenance STS addendum](sprints/sprint-1/sts.md#cr-lab7-01-maintenance-test-plan-phase-2-review-draft) for fixtures and expected results.
+Prior Sprint 1 and Sprint 2 results in the matrix refer to their recorded baselines. The Lab 7 regression checks are complete. See the [verification record](lab7-maintenance-change-request.md). See the [maintenance STS addendum](sprints/sprint-1/sts.md#cr-lab7-01-maintenance-test-plan) for fixtures and expected results.
 
-| Existing requirements | Acceptance criteria | Planned cases | Code modules |
+| Existing requirements | Acceptance criteria | Completed cases | Code modules |
 |---|---|---|---|
 | FR-03/04, BR-01 | AC-ORD-01, AC-BR-01, AC-PRC-01 through 06 | LAB7-STS-01/02 | `pricingEngine.ts`, checkout in `server/src/app.ts`, `CartDrawer.tsx` |
 | FR-06/07/08, BR-02 | AC-ORD-04/05, AC-BR-02, AC-OP-01, AC-PRC-07 | LAB7-STS-03 | Order reads in `server/src/app.ts`, `operatorOrders.ts`, customer history and receipt and operator views |

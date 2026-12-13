@@ -42,7 +42,7 @@ export const AppShell: React.FC = () => {
               ⛺ TechTent
             </Link>
 
-            <nav className="tt-nav" style={{ display: "flex", gap: "12px" }}>
+            <nav className="tt-nav" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
               <NavLink
                 to="/"
                 end
@@ -126,6 +126,15 @@ export const AppShell: React.FC = () => {
                   >
                     Reports
                   </NavLink>
+                  {user?.role === "ADMIN" && (
+                    <NavLink to="/admin/users" className="tt-nav-link"
+                      style={({ isActive }) => ({
+                        color: "white", padding: "6px 12px", fontSize: "14px", borderRadius: 4,
+                        textDecoration: "none", background: isActive ? "#ffffff40" : "transparent",
+                      })}>
+                      Accounts
+                    </NavLink>
+                  )}
                 </>
               )}
             </nav>

@@ -191,7 +191,7 @@ describe("Feature 4: Customer Order History & Receipt Details (F-04)", () => {
     expect(screen.getByTestId("item-subtotal-KB-MECH-RGB")).toHaveTextContent("$158.00");
   });
 
-  it("renders itemized receipt with volume discount savings and shipping fee breakdown (CR-LAB7-01)", async () => {
+  it.each([false, true])("keeps receipt totals and shows savings only to customers (operatorView=%s, CR-LAB7-01)", async (operatorView) => {
     const discountedOrder: OrderData = {
       id: 25,
       orderNumber: "ORD-20261127-0099",
@@ -222,7 +222,7 @@ describe("Feature 4: Customer Order History & Receipt Details (F-04)", () => {
     render(
       <MemoryRouter initialEntries={["/orders/25"]}>
         <Routes>
-          <Route path="/orders/:id" element={<OrderDetailPage />} />
+          <Route path="/orders/:id" element={<OrderDetailPage operatorView={operatorView} />} />
         </Routes>
       </MemoryRouter>
     );
@@ -233,6 +233,7 @@ describe("Feature 4: Customer Order History & Receipt Details (F-04)", () => {
       expect(screen.getByTestId("order-receipt-discount")).toHaveTextContent("-$100.00");
       expect(screen.getByTestId("order-receipt-shipping")).toHaveTextContent("FREE");
       expect(screen.getByTestId("order-receipt-grand-total")).toHaveTextContent("$900.00");
+      expect(screen.queryByTestId("order-savings-banner") !== null).toBe(!operatorView);
     });
   });
 

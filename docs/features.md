@@ -87,3 +87,11 @@ The TechTent product backlog is organized across three progressive engineering s
 - **Dependencies**: All preceding features
 - **Status**: **IMPLEMENTED & VERIFIED** (`sprint-3-staging`)
 - **Contract Reference**: [docs/sprints/sprint-3/feature-specs.md#2-feature-contract-f-10-production-security-hardening--sanitization](sprints/sprint-3/feature-specs.md#2-feature-contract-f-10-production-security-hardening--sanitization)
+
+### Post-Sprint 3
+
+#### F-11 Account administration
+
+ADMIN users can find, create, disable, re-enable and reset accounts from **Accounts**.
+Depends on F-01 and F-10. Implements FR-16 and supports NFR-01, NFR-04 and NFR-05.
+Implemented on `feature/admincontrol`, pending deployment. [Engineering contract and STS](admin-control.md).

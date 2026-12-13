@@ -647,7 +647,7 @@ export const OrderDetailPage: React.FC<{ operatorView?: boolean }> = ({ operator
         </div>
 
         {/* Volume Discount Banner */}
-        {discountVal > 0 && (
+        {!isOperator && discountVal > 0 && (
           <div
             data-testid="order-savings-banner"
             style={{

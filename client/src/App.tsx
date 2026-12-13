@@ -11,6 +11,7 @@ import OperatorOrdersPage from "./pages/OperatorOrdersPage";
 import ProductManagementPage from "./pages/ProductManagementPage";
 import OperatorReportsPage from "./pages/OperatorReportsPage";
 import LoginPage from "./pages/LoginPage";
+import AccountsPage from "./pages/AccountsPage";
 
 function OrderReceiptRoute() {
   const { user } = useAuth();
@@ -23,6 +24,9 @@ export function AppRoutes() {
       <Route path="/" element={<AppShell />}>
         <Route index element={<CatalogPage />} />
         <Route path="login" element={<LoginPage />} />
+        <Route element={<RoleGuard allowedRoles={["ADMIN"]} />}>
+          <Route path="admin/users" element={<AccountsPage />} />
+        </Route>
 
         {/* Customer Protected Routes */}
         <Route element={<RoleGuard allowedRoles={["CUSTOMER"]} />}>

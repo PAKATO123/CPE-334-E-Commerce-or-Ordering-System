@@ -15,6 +15,7 @@ export interface SessionUser {
 declare module "express-session" {
   interface SessionData {
     user?: SessionUser;
+    accountVersion?: number;
   }
 }
 
@@ -26,7 +27,7 @@ declare module "express-session" {
  * - At least one numeric digit
  */
 export function isPasswordComplex(password: string): boolean {
-  if (!password || password.length < 8) return false;
+  if (typeof password !== "string" || password.length < 8 || Buffer.byteLength(password) > 72) return false;
   const hasUpper = /[A-Z]/.test(password);
   const hasLower = /[a-z]/.test(password);
   const hasDigit = /[0-9]/.test(password);
@@ -52,7 +53,7 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
     const prisma = getPrisma();
     const user = await prisma.user.findUnique({
       where: { id: sessionUser.id },
-      select: { id: true, email: true, name: true, role: true, isActive: true, mustChangePassword: true },
+      select: { id: true, email: true, name: true, role: true, isActive: true, mustChangePassword: true, sessionVersion: true },
     });
 
     if (!user || !user.isActive) {
@@ -62,6 +63,13 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
           code: "ACCOUNT_DEACTIVATED",
           message: "Account is deactivated or no longer exists.",
         },
+      });
+    }
+
+    if ((req.session.accountVersion ?? 0) !== user.sessionVersion) {
+      req.session.destroy(() => {});
+      return res.status(401).json({
+        error: { code: "SESSION_EXPIRED", message: "Account changed. Please sign in again." },
       });
     }
 
@@ -113,7 +121,7 @@ export function enforcePasswordChangeCheck(req: Request, res: Response, next: Ne
   if (sessionUser && sessionUser.mustChangePassword) {
     // Exempt auth status, password change, and logout endpoints
     const allowedPaths = ["/api/auth/change-password", "/api/auth/logout", "/api/auth/me"];
-    if (!allowedPaths.includes(req.path)) {
+    if (req.path.toLowerCase().startsWith("/api/") && !allowedPaths.includes(req.path)) {
       return res.status(403).json({
         error: {
           code: "PASSWORD_CHANGE_REQUIRED",
