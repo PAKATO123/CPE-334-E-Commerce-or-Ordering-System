@@ -316,7 +316,7 @@
 
 All four criteria have passing automated implementation evidence; see the [integration review](f05-integration-review.md) for test mapping and verification limits.
 
-## CR-LAB7-01 maintenance addendum (Phase 2 review draft)
+## CR-LAB7-01 maintenance addendum
 
 The original Sprint 1 scenarios above remain the baseline. For the maintained release, F-03 (FR-03/04, BR-01, AC-ORD-01/02 and AC-BR-01) applies the [CR pricing rules](../../lab7-maintenance-change-request.md#32-proposed-new-rule-br-01-revised---tiered-volume-discount--free-shipping-policy). The cart estimates, while the server calculates and persists pricing and reserves stock in the same transaction. Client-supplied prices and totals cannot override the persisted values.
 

@@ -2,6 +2,19 @@ import { SessionUser, LoginCredentials, ChangePasswordPayload } from "./types/au
 
 export const API_BASE_URL = import.meta.env.VITE_API_URL ?? "";
 
+export async function accountsApi(): Promise<SessionUser[]>;
+export async function accountsApi(path: string, method: "POST" | "PATCH", body: object): Promise<SessionUser>;
+export async function accountsApi(path = "", method = "GET", body?: object) {
+  const response = await fetch(`${API_BASE_URL}/api/users${path}`, {
+    method, credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error?.message || "Account request failed.");
+  return result.data;
+}
+
 // ---------------------------------------------------------------------------
 // Authentication & Session API Calls
 // ---------------------------------------------------------------------------

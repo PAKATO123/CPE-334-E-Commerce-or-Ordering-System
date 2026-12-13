@@ -69,6 +69,7 @@ erDiagram
         enum role "CUSTOMER | OPERATOR | ADMIN"
         boolean isActive
         boolean mustChangePassword
+        int sessionVersion
         datetime createdAt
         datetime updatedAt
     }
@@ -140,6 +141,7 @@ model User {
   role               Role     @default(CUSTOMER)
   isActive           Boolean  @default(true)
   mustChangePassword Boolean  @default(false)
+  sessionVersion     Int      @default(0)
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 
@@ -256,6 +258,11 @@ stateDiagram-v2
 | `/api/operator/orders/:id/status`| PATCH | 401 | 403 | Allow | Allow | None |
 | `/api/reports/sales-summary` | GET | 401 | 403 | Allow | Allow | Operator & Admin Aggregate View |
 | `/api/reports/turnaround` | GET | 401 | 403 | Allow | Allow | Operator & Admin Aggregate View |
+| `/api/users` | GET, POST | 401 | 403 | 403 | Allow | Directory and creation |
+| `/api/users/:id` | PATCH | 401 | 403 | 403 | Allow | Status only, self-disable forbidden |
+| `/api/users/:id/reset-password` | POST | 401 | 403 | 403 | Allow | Force password rotation |
+
+**F-11 (FR-16)** — The guarded React route `/admin/users` calls the [user management API](admin-control.md) through the configured API origin. Express refreshes account state before ADMIN authorization. Prisma returns a fixed public projection. PostgreSQL enforces unique email and atomically increments `User.sessionVersion` on disable, reset or password change. The server stores the matching version separately from the public user in the PostgreSQL session. Legacy sessions start at version zero. Re-enabling never rolls back the counter. A successful personal password change refreshes only that session. Static SPA assets remain accessible during mandatory rotation so reloading can display the prompt.
 | `/api/health` / `/api/ready` | GET | Allow | Allow | Allow | Allow | None (Public Probe) |
 
 ---
@@ -297,7 +304,7 @@ stateDiagram-v2
 - **Error Envelope Sanitization**:
   - Enforce standard `{ error: { code: string, message: string } }` without exposing internal database stack traces or SQL error details in non-development environments.
 
-## CR-LAB7-01 persisted pricing and migration contract (Phase 2 review draft)
+## CR-LAB7-01 persisted pricing and migration contract
 
 - Orders created before the Lab 7 pricing change retain the original stored `totalAmount`. Their effective subtotal equals that stored total, and discount and shipping are both $0.00. Never apply current pricing retrospectively.
 - New orders use the Lab 7 rules at checkout and retain the resulting persisted breakdown. History, receipts, operator views, payment responses and cancellation use the authoritative persisted total. Catalog price changes do not affect stored line snapshots.

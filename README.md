@@ -1,6 +1,17 @@
 # TechTent — Everyday Electronics Ordering System
 
 Production website: [TechTent on Cloud Run](https://techtent-693107188088.asia-southeast1.run.app).
+
+### Account administration (F-11, pending deployment)
+
+Sign in as ADMIN, complete any required password change, then open **Accounts** at `/admin/users`.
+Search by name, email or role. Choose **Create account** or **Reset password** and share the temporary
+password privately. The user must replace it at sign-in. **Disable** blocks access while preserving
+orders. **Enable** restores access and requires a fresh sign-in.
+
+Regenerate the server Prisma client after pulling the schema change. Apply the new migration
+before serving traffic. See the [engineering contract and deployment checks](docs/admin-control.md).
+
 The [Lab 5 deployment runbook](docs/labs/lab-05/deployment.md) records the manual
 bootstrap, two successful automatic releases, and the remaining persistence and
 rollback checks.

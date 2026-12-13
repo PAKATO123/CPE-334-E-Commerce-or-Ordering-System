@@ -26,7 +26,7 @@
 | **`F-06/CatalogManagement`** | `sprint-2-staging` | `sprint-2-staging` | Product CRUD, soft-deletion toggle (`isActive`), sorting (price, stock, status), Zen Green theme, and atomic restocking endpoint + UI | PAKATO | Joey-pku | **IMPLEMENTED & VERIFIED** |
 | **`F-07/CustomerCancellation`**| `sprint-2-staging` | `sprint-2-staging` | Customer cancellation for `PENDING` orders with atomic stock restoral + UI modal | Joey-pku | PAKATO | **IMPLEMENTED & VERIFIED** |
 | **`F-08/PaymentStateMachine`** | `sprint-2-staging` | `sprint-2-staging` | Simulated payment (`UNPAID` ➔ `PAID` ➔ `REFUNDED`) and fulfillment progression (`PACKED`, `SHIPPED`) | PAKATO | Joey-pku | **IMPLEMENTED & VERIFIED** |
-| **`sprint-2-staging` (Integration)**| `main` | `main` | Sprint 2 release candidate integration, full regression suite execution, and GCP deployment | Both | Both | **PLANNED** |
+| **`sprint-2-staging` (Integration)**| `main` | `main` | Sprint 2 integration and regression testing ([release audit](../../evidence/sprint-2-verification.md)) | Both | Both | **COMPLETE** |
 
 ---
 
@@ -180,21 +180,21 @@
 ### Branch 5: `sprint-2-staging` (Release Candidate Integration & Verification)
 - **Primary Goal**: Merge and integrate all three feature branches, execute complete regression test suites, verify live deployment on Cloud Run, and compile Deliverable 2 submission package.
 - **Execution Checklist**:
-  - [ ] All 3 feature PRs (`F-06`, `F-07`, `F-08`) peer reviewed and merged into `sprint-2-staging`.
-  - [ ] Run complete database-free test suites:
+  - [x] All 3 feature PRs (`F-06`, `F-07`, `F-08`) peer reviewed and merged into `sprint-2-staging`.
+  - [x] Run complete database-free test suites:
     ```powershell
     npm.cmd --prefix server run test:unit
     npm.cmd --prefix client test
     npm.cmd --prefix server run build
     npm.cmd --prefix client run build
     ```
-  - [ ] Run full database integration regression suite (Sprint 1 + Sprint 2):
+  - [x] Run full database integration regression suite (Sprint 1 + Sprint 2):
     ```powershell
-    $env:TECHTENT_ALLOW_DATABASE_TESTS="true"
-    $env:TECHTENT_TEST_DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:55435/techtent_test?schema=public"
+    $env:TECHTENT_ALLOW_DATABASE_TESTS="1"
+    $env:TECHTENT_TEST_DATABASE_URL="postgresql://techtent_test:techtent_test_local_only@127.0.0.1:55435/techtent_test?schema=public"
     npm.cmd --prefix server test
     ```
-  - [ ] Open release PR from `sprint-2-staging` into `main`.
-  - [ ] Verify automated Cloud Run deployment in GitHub Actions.
+  - [x] Open release PR from `sprint-2-staging` into `main`.
+  - The [Sprint 2 audit](../../evidence/sprint-2-verification.md) records a blocked Cloud Run release after the integration merge in PR #52.
   - [ ] Run post-deployment smoke test on live Cloud Run service.
   - [ ] Generate Deliverable 2 self-contained PDF.
